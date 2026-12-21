@@ -1,13 +1,10 @@
-import type React from "react";
+import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Mona_Sans as FontSans } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import "./globals.css";
-import { cn } from "@/lib/utils";
-import { ThemeProvider } from "@/components/theme-provider"; // Assuming you have this
 import { Analytics } from "@vercel/analytics/next";
-import { Suspense } from "react";
 
-const fontSans = FontSans({
+const fontSans = Mona_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
 });
@@ -15,8 +12,8 @@ const fontSans = FontSans({
 const siteUrl = "https://demark.md";
 const siteTitle = "Demark: Swift HTML to Markdown Converter | Fast & Accurate";
 const siteDescription =
-  "Demark is a powerful Swift package for converting HTML to clean Markdown. Features two engines for accuracy (Turndown.js) and speed (html-to-md). Ideal for iOS, macOS, watchOS, tvOS, and visionOS apps.";
-const ogImage = `${siteUrl}/images/banner-1.png`; // Assuming banner-1.png is in public/images
+  "Convert HTML to Markdown in Swift with Demark. Use Turndown.js in a WKWebView for rendered pages or html-to-md in JavaScriptCore for simpler HTML.";
+const ogImage = `${siteUrl}/images/banner-1.png`;
 
 export const metadata: Metadata = {
   title: siteTitle,
@@ -50,8 +47,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: ogImage,
-        width: 1200, // Adjust if your banner has different dimensions
-        height: 630, // Adjust if your banner has different dimensions
+        width: 1536,
+        height: 1024,
         alt: "Demark: HTML in -> Markdown out",
       },
     ],
@@ -63,52 +60,28 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     images: [ogImage],
-    creator: "@steipete", // Assuming Peter Steinberger's Twitter handle
+    creator: "@steipete",
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
-      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/icons/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { url: "/icons/favicon-32x32.png", type: "image/png", sizes: "32x32" },
     ],
-    apple: "/apple-touch-icon.png",
+    apple: { url: "/icons/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
   },
-  manifest: "/site.webmanifest", // If you plan to add a webmanifest
-  generator: "v0.dev",
+  manifest: "/site.webmanifest",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A192F", // Matches demark-bg
-  colorScheme: "dark", // Assuming a predominantly dark theme
+  themeColor: "#0A192F",
+  colorScheme: "dark",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased bg-demark-bg", // Added bg-demark-bg here
-          fontSans.variable,
-        )}
-      >
-        {/*
-          Assuming you might have a ThemeProvider for shadcn/ui dark/light mode,
-          but since the page is explicitly dark, it might not be strictly necessary
-          for this specific landing page if it's always dark.
-          If you don't use ThemeProvider, you can remove it.
-        */}
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false} // Force dark theme based on design
-          disableTransitionOnChange
-        >
-          <Suspense>{children}</Suspense>
-        </ThemeProvider>
+    <html lang="en">
+      <body className={`min-h-screen font-sans antialiased bg-demark-bg ${fontSans.variable}`}>
+        {children}
         <Analytics />
       </body>
     </html>
