@@ -19,7 +19,7 @@ Your project is live at:
 ## Build your app
 
 For local development, use Node.js 22 or newer and the pnpm version pinned in
-`package.json` (currently 11.25.0):
+`package.json`:
 
 ```sh
 pnpm install --frozen-lockfile
