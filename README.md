@@ -16,6 +16,11 @@ pnpm dev
 
 Open [localhost:3000](http://localhost:3000).
 
+With reduced motion enabled, the page skips the floating symbols and section
+fades. Toggle the system preference while the page is open to check that the
+change takes effect immediately. At 320px wide, the Swift error name should
+wrap inside its card and the code sample should scroll horizontally.
+
 ## Verification
 
 Run `pnpm check` before opening a pull request. It builds the production site,

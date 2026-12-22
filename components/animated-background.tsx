@@ -43,8 +43,7 @@ const SYMBOLS = [
   "height",
 ];
 
-function generateSymbols() {
-  const length = window.innerWidth < 768 ? 30 : 60;
+function generateSymbols(length: number) {
   return Array.from({ length }, (_, id) => ({
     id,
     text: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
@@ -65,10 +64,16 @@ export default function AnimatedBackground() {
   const [symbols, setSymbols] = useState<ReturnType<typeof generateSymbols>>([]);
 
   useEffect(() => {
-    const refresh = () => setSymbols(generateSymbols());
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const wide = window.matchMedia("(min-width: 768px)");
+    const refresh = () => setSymbols(motion.matches ? generateSymbols(wide.matches ? 60 : 30) : []);
     refresh();
-    window.addEventListener("resize", refresh);
-    return () => window.removeEventListener("resize", refresh);
+    motion.addEventListener("change", refresh);
+    wide.addEventListener("change", refresh);
+    return () => {
+      motion.removeEventListener("change", refresh);
+      wide.removeEventListener("change", refresh);
+    };
   }, []);
 
   return (

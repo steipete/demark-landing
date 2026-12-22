@@ -104,6 +104,18 @@ test(
     assert.match(form, /<input[^>]*name="embed"[^>]*value="1"/);
     t.diagnostic("GET / -> 200; landing-page content, newsletter form, and canonical URL verified");
 
+    await t.test("section fades respect reduced motion and the inline Swift error can wrap", () => {
+      const fades = [...html.matchAll(/class="([^"]*animate-fadeIn[^"]*)"/g)];
+      assert.ok(fades.length > 0);
+      for (const [, classes] of fades) {
+        assert.ok(classes.split(" ").includes("motion-safe:animate-fadeIn"));
+      }
+      assert.match(
+        html,
+        /<code class="wrap-anywhere">DemarkError\.<wbr\s*\/?>runtimeUnavailable<\/code>/,
+      );
+    });
+
     await t.test("page icons point to real images", async () => {
       const icons = html.match(/<link\b[^>]*rel="(?:apple-touch-)?icon"[^>]*>/g) ?? [];
       assert.ok(
