@@ -12,7 +12,7 @@ export default function DemarkLandingPage() {
 
       <main className="grow container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 z-10">
         <header
-          className="text-center mb-16 sm:mb-24 animate-fadeIn"
+          className="text-center mb-16 sm:mb-24 motion-safe:animate-fadeIn"
           style={{ animationDelay: "0.2s" }}
         >
           <h1 className="text-6xl sm:text-7xl md:text-8xl font-extrabold tracking-tight">
@@ -54,7 +54,7 @@ export default function DemarkLandingPage() {
 
         <section
           id="about"
-          className="mb-16 sm:mb-24 animate-fadeIn"
+          className="mb-16 sm:mb-24 motion-safe:animate-fadeIn"
           style={{ animationDelay: "0.4s" }}
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-12 text-demark-cyan">
@@ -91,7 +91,7 @@ export default function DemarkLandingPage() {
 
         <section
           id="features"
-          className="mb-16 sm:mb-24 animate-fadeIn"
+          className="mb-16 sm:mb-24 motion-safe:animate-fadeIn"
           style={{ animationDelay: "0.6s" }}
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-12 text-demark-cyan">
@@ -134,7 +134,7 @@ export default function DemarkLandingPage() {
 
         <section
           id="usage"
-          className="mb-16 sm:mb-24 animate-fadeIn"
+          className="mb-16 sm:mb-24 motion-safe:animate-fadeIn"
           style={{ animationDelay: "0.8s" }}
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-12 text-demark-cyan">
@@ -164,14 +164,20 @@ func convertHTML() async throws {
             </pre>
             <p className="mt-4 text-sm text-slate-400">
               Both engines run on iOS, macOS, and visionOS. On watchOS and tvOS, an unavailable
-              engine throws <code>DemarkError.runtimeUnavailable</code>.
+              engine throws{" "}
+              <code className="wrap-anywhere">
+                DemarkError.
+                <wbr />
+                runtimeUnavailable
+              </code>
+              .
             </p>
           </div>
         </section>
 
         <section
           id="newsletter"
-          className="mb-16 sm:mb-24 animate-fadeIn"
+          className="mb-16 sm:mb-24 motion-safe:animate-fadeIn"
           style={{ animationDelay: "1s" }}
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-12 text-demark-cyan">
@@ -182,7 +188,7 @@ func convertHTML() async throws {
       </main>
 
       <footer
-        className="text-center py-8 border-t border-slate-700 bg-demark-bg z-10 animate-fadeIn"
+        className="text-center py-8 border-t border-slate-700 bg-demark-bg z-10 motion-safe:animate-fadeIn"
         style={{ animationDelay: "1.2s" }}
       >
         <p className="text-demark-symbol-blue text-sm">
